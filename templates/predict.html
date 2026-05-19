@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Start Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f9; text-align: center; }
+        .navbar { background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 20px; }
+        .navbar a { text-decoration: none; color: #333; font-weight: bold; }
+        .container { padding: 40px; }
+        .result-banner { background-color: #ff5722; color: white; padding: 15px; font-size: 20px; font-weight: bold; border-radius: 4px; display: inline-block; margin-bottom: 20px; width: 50%; }
+        form { background: white; padding: 30px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: left; width: 350px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #ff5722; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/view">View Data</a>
+        <a href="/model">Train Model</a>
+        <a href="/predict">Prediction</a>
+    </div>
+
+    <div class="container">
+        {% if prediction_result %}
+            <div class="result-banner">{{ prediction_result }}</div>
+        {% endif %}
+
+        <h2>Start Prediction</h2>
+        <p>Fake Account Detection With the help of Machine Learning</p>
+        
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label>Account Age (in Days):</label>
+                <input type="number" name="feature1" required placeholder="e.g., 15">
+            </div>
+            <div class="form-group">
+                <label>Daily Login Time (in Minutes):</label>
+                <input type="number" name="feature2" required placeholder="e.g., 5">
+            </div>
+            <div class="form-group">
+                <label>Posts Per Week:</label>
+                <input type="number" name="feature3" required placeholder="e.g., 0">
+            </div>
+            <div class="form-group">
+                <label>Report Count against Account:</label>
+                <input type="number" name="feature4" required placeholder="e.g., 4">
+            </div>
+            <button type="submit">Predict Status</button>
+        </form>
+    </div>
+
+</body>
+</html>

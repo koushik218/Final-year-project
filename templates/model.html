@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Training</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f9; text-align: center; }
+        .navbar { background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 20px; }
+        .navbar a { text-decoration: none; color: #333; font-weight: bold; }
+        .container { padding: 40px; }
+        .accuracy-banner { background-color: #ff5722; color: white; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 4px; display: inline-block; margin-bottom: 20px; }
+        form { background: white; padding: 30px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        select, button { padding: 10px; margin-top: 10px; width: 100%; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #007bff; color: white; cursor: pointer; border: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/view">View Data</a>
+        <a href="/model">Train Model</a>
+        <a href="/predict">Prediction</a>
+    </div>
+
+    <div class="container">
+        {% if accuracy %}
+            <div class="accuracy-banner">The accuracy obtained by the model is {{ accuracy }}%</div>
+        {% endif %}
+
+        <h2>Model Training</h2>
+        <p>Fake Account Detection With the help of Machine Learning</p>
+        
+        <form action="/model" method="POST">
+            <label for="algorithm">Choose an Algorithm:</label>
+            <select name="algorithm" id="algorithm">
+                <option value="Logistic Regression">Logistic Regression</option>
+                <option value="Decision Tree">Decision Tree</option>
+                <option value="Random Forest">Random Forest</option>
+            </select>
+            <button type="submit">Train Model</button>
+        </form>
+    </div>
+
+</body>
+</html>
